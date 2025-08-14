@@ -1,4 +1,4 @@
-import { IconButton, InputBase, Paper } from "@mui/material"
+import { IconButton, InputBase, Paper } from "@mui/material";
 import SearchIcon from '@mui/icons-material/Search';
 import { StyledSearch } from "../styled/StyledSearch";
 import { useCallback, useContext } from "react";
@@ -6,14 +6,16 @@ import { useSearchState } from "../context/SearchStateContext";
 
 export const Search = () => {
 
-const {searchString, setSearchString, setSearchResults} = useSearchState();
+    const { searchString, setSearchString, getSearchResult } = useSearchState();
 
-const handleSearchInput = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-    // @ts-expect-error
-    setSearchString(e.target.value);
-}, [searchString, setSearchString]);
+    const handleSearchInput = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+        // @ts-expect-error
+        setSearchString(e.target.value);
+    }, [searchString, setSearchString]);
 
-const handleSearchButton = useCallback(() => {}, []);
+    const handleSearchButton = useCallback(() => {
+        getSearchResult();
+    }, [searchString, getSearchResult]);
 
     return <>
         <StyledSearch>
@@ -38,7 +40,7 @@ const handleSearchButton = useCallback(() => {}, []);
                     sx={{ p: '10px' }}
                     aria-label="search"
                     onClick={handleSearchButton}
-                    >
+                >
                     <SearchIcon />
                 </IconButton>
             </Paper>

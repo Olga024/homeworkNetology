@@ -1,4 +1,4 @@
-import React, { createContext, ProviderProps, useContext, useState } from "react";
+import React, { createContext, ProviderProps, useCallback, useContext, useState } from "react";
 
 export type TSearchResultItem = {
     id: number;
@@ -10,7 +10,7 @@ type TSearchStateContext = {
     searchString: string;
     searchResults: TSearchResultItem[];
     setSearchString: (searchString: string) => void;
-    setSearchResults: (searchResults: TSearchResultItem[]) => void;
+    getSearchResult: () => void;
 }
 // @ts-expect-error
 const Context = createContext<TSearchStateContext>({})
@@ -19,10 +19,14 @@ export const SearchStateProvider = ({ children }: ProviderProps<{}>) => {
     const [searchString, setSearchString] = useState<string>('');
     const [searchResults, setSearchResults] = useState<TSearchResultItem[]>([]);
 
+    const getSearchResult = useCallback(()=>{
+
+    },[]);
+
     return <Context.Provider value={{
         searchString,
         searchResults,
-        setSearchResults,
+        getSearchResult,
         setSearchString,
     }}>
         {children}
