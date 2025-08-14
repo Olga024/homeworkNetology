@@ -7,6 +7,5 @@ export const StyledSearch = styled('div')({
         justifyContent: 'center',
         paddingTop: 'calc(50vh)',
         paddingBottom: 'calc(50vh)',
-        backgroundColor: 'lightblue',
         width: '100%',
 })

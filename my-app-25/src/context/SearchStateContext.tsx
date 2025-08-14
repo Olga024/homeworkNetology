@@ -1,4 +1,5 @@
 import React, { createContext, ProviderProps, useCallback, useContext, useState } from "react";
+import { doSearch } from "../api/search";
 
 export type TSearchResultItem = {
     id: number;
@@ -19,9 +20,15 @@ export const SearchStateProvider = ({ children }: ProviderProps<{}>) => {
     const [searchString, setSearchString] = useState<string>('');
     const [searchResults, setSearchResults] = useState<TSearchResultItem[]>([]);
 
-    const getSearchResult = useCallback(()=>{
-
-    },[]);
+    const getSearchResult = useCallback(() => {
+        if (searchString.length > 1) { 
+            doSearch(searchString)
+            .then((data) => {
+                setSearchResults(data);
+            })
+            .catch((error) => {});
+        }
+    }, [searchString, setSearchResults]);
 
     return <Context.Provider value={{
         searchString,
