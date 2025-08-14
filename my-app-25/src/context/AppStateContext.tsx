@@ -1,5 +1,12 @@
+import { createTheme, ThemeProvider } from "@mui/material";
 import React, { ProviderProps, useState } from "react";
 import { useContext } from "react";
+import { baseTheme } from "../themes/baseTheme";
+
+const getThemeByName = (themeName: string) => {
+    return baseTheme;
+}
+
 
 export type TUser = {
     id: string,
@@ -16,11 +23,15 @@ const Context = React.createContext<TAppStateContext>(null);
 
 export const AppStateProvider = ({ children }: ProviderProps<any>) => {
     const [loggedUser, setLoggedUser] = useState<TAppStateContext['loggedUser']>(null);
+    const [theme, setTheme] = useState('light');
+
     return <Context.Provider value={{
         loggedUser,
         setLoggedUser,
     }}>
-        {children}
+        <ThemeProvider theme={createTheme(getThemeByName(theme))}>
+            {children}
+        </ThemeProvider>
     </Context.Provider>
 }
 

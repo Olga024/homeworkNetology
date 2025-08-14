@@ -33,7 +33,7 @@ export const Search = () => {
                     <InputBase
                         sx={{ ml: 1, flex: 1 }}
                         placeholder="Search"
-                        value={searchString}
+                        defaultValue={searchString}
                         onKeyUp={handleSearchInput}
                     />
                     <IconButton
@@ -61,7 +61,6 @@ export const Search = () => {
                     <InputBase
                         sx={{ ml: 1, flex: 1 }}
                         placeholder="Search"
-                        value={searchString}
                         onKeyUp={handleSearchInput}
                     />
                     <IconButton
