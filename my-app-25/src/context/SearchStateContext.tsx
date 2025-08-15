@@ -21,12 +21,16 @@ export const SearchStateProvider = ({ children }: ProviderProps<{}>) => {
     const [searchResults, setSearchResults] = useState<TSearchResultItem[]>([]);
 
     const getSearchResult = useCallback(() => {
-        if (searchString.length > 1) { 
+        if (searchString.length > 1) {
             doSearch(searchString)
-            .then((data) => {
-                setSearchResults(data);
-            })
-            .catch((error) => {});
+                .then((data) => {
+                    setSearchResults(data);
+                })
+                .catch((error) => {
+                    console.error(error);
+                });
+        } else {
+            setSearchResults([]);
         }
     }, [searchString, setSearchResults]);
 
