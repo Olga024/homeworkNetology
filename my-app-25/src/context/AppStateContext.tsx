@@ -7,7 +7,6 @@ const getThemeByName = (themeName: string) => {
     return baseTheme;
 }
 
-
 export type TUser = {
     id: string,
     name: string,

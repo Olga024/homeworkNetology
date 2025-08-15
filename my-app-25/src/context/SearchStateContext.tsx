@@ -1,11 +1,6 @@
 import React, { createContext, ProviderProps, useCallback, useContext, useState } from "react";
 import { doSearch } from "../api/search";
-
-export type TSearchResultItem = {
-    id: number;
-    gosNomer: string;
-    vin: string;
-}
+import { TSearchResultItem } from "../api/types";
 
 type TSearchStateContext = {
     searchString: string;
