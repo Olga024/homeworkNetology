@@ -1,8 +1,9 @@
 import { createTheme, ThemeProvider } from "@mui/material";
-import React, { ProviderProps, useState } from "react";
+import React, { ProviderProps, useEffect, useState } from "react";
 import { useContext } from "react";
 import { baseTheme } from "../themes/baseTheme";
 import { TUser } from "../api/types";
+import { getUser } from "../api/login";
 
 const getThemeByName = (themeName: string) => {
     return baseTheme;
@@ -19,6 +20,10 @@ const Context = React.createContext<TAppStateContext>(null);
 export const AppStateProvider = ({ children }: ProviderProps<any>) => {
     const [loggedUser, setLoggedUser] = useState<TAppStateContext['loggedUser']>(null);
     const [theme, setTheme] = useState('light');
+
+    useEffect(() => {
+        getUser().then(setLoggedUser).catch(console.error);
+    },[]);
 
     return <Context.Provider value={{
         loggedUser,
