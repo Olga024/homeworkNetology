@@ -1,16 +1,16 @@
 import { getRandomBetween } from "../utils";
 import { TUser } from "./types";
 
+const LOGIN_STORAGE_KEY = 'myapp';
+
 let debounceGetUser: NodeJS.Timeout;
 export const getUser = () => {
     clearInterval(debounceGetUser);
     const delay = getRandomBetween(5, 15);
     return new Promise<TUser | null>((resolve) => {
         debounceGetUser = setTimeout(() => {
-            let currentUser = null;
-            // get data from localStorage here
-            // ...
-
+            const storedData = localStorage.getItem(LOGIN_STORAGE_KEY);
+            let currentUser = storedData ? JSON.parse(storedData) : null;
             resolve(currentUser);
         }, delay * 100);
     });
@@ -18,7 +18,7 @@ export const getUser = () => {
 
 let debounceDoLogin: NodeJS.Timeout;
 export const doLogin = ({ login, password }: { login: string; password: string; }) => {
-    return new Promise<TUser>((resolve) => {
+    return new Promise<TUser | null>((resolve, reject) => {
         clearInterval(debounceDoLogin);
         const delay = getRandomBetween(5, 15);
         debounceDoLogin = setTimeout(() => {
@@ -28,18 +28,16 @@ export const doLogin = ({ login, password }: { login: string; password: string; 
                 email: `${login}@myapp.local`
             }
 
-            // set localStorage data here
-            // ...
+            localStorage.setItem(LOGIN_STORAGE_KEY, JSON.stringify(newUser));
 
-            resolve(newUser);
+            getUser().then(resolve).catch(reject);
         }, delay * 100);
     });
 }
 
 export const doLogout = () => {
     return new Promise<TUser | null>((resolve, reject) => {
-        // clear localStorage data here
-        // ...
+        localStorage.clear();
 
         getUser().then(resolve).catch(reject);
     });

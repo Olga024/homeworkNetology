@@ -22,8 +22,8 @@ export const Auth = () => {
     const handleLoginButton = useCallback(() => {
         if (login.length>3 && password.length>3){
             setLoggedUser({
-                id: '1',
-                name: login,
+                id: 1,
+                login: login,
                 email: `${login}@gmail.com`
             })
         }
