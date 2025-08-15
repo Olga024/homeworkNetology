@@ -5,7 +5,7 @@ export const StyledSearch = styled('div')({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingTop: 'calc(50vh)',
-        paddingBottom: 'calc(50vh)',
         width: '100%',
+        height: '100%',
+        transition: 'all 0.5s',
 })
