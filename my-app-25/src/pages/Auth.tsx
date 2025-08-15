@@ -2,6 +2,7 @@ import { Button, Input } from "@mui/material"
 import { StyledAuth } from "../styled/StyledAuth"
 import { useCallback, useState } from "react"
 import { useAppState } from "../context/AppStateContext"
+import { doLogin } from "../api/login"
 
 export const Auth = () => {
     const [login, setLogin] = useState('');
@@ -21,11 +22,7 @@ export const Auth = () => {
 
     const handleLoginButton = useCallback(() => {
         if (login.length>3 && password.length>3){
-            setLoggedUser({
-                id: '1',
-                name: login,
-                email: `${login}@gmail.com`
-            })
+            doLogin({login,password}).then(setLoggedUser).catch(console.error);
         }
 
     }, [login, password, setLoggedUser])
