@@ -5,5 +5,5 @@ export const StyledAuth = styled('div')({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop:'calc(50vh)',
+    paddingTop:'calc(50vh - 70px)',
 })

@@ -52,9 +52,10 @@ export const Search = () => {
             ? {
                 paddingTop: '10px',
                 paddingBottom: '10px',
+                flex:'1',
             }
             : {
-                paddingTop: 'calc(50vh)',
+                paddingTop: 'calc(50vh - 50px)',
                 paddingBottom: 'calc(50vh)',
             }
         }
@@ -102,7 +103,7 @@ export const Search = () => {
                 initialState={{
                     pagination: {
                         paginationModel: {
-                            pageSize: 5,
+                            pageSize: 10,
                         },
                     },
                 }}

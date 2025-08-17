@@ -1,4 +1,4 @@
-import { Button, Input } from "@mui/material"
+import { Button, Input, Paper } from "@mui/material"
 import { StyledAuth } from "../styled/StyledAuth"
 import { useCallback, useState } from "react"
 import { useAppState } from "../context/AppStateContext"
@@ -35,17 +35,29 @@ export const Auth = () => {
     }, [login, password, setLoggedUser, setInProgress])
 
     return <StyledAuth>
-        <Input
-            onKeyUp={handleLogin}
-        />
-        <Input
-            type="password"
-            onKeyUp={handlePassword}
-        />
-        <Button
-            disabled={inProgress}
-            onClick={handleLoginButton}
-        >LOG IN
-        </Button>
+        <Paper sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '10px',
+            paddingTop: '20px',
+            width: '250px',
+        }}>
+            <Input
+                onKeyUp={handleLogin}
+                placeholder="Login"
+            />
+            <Input
+                type="password"
+                onKeyUp={handlePassword}
+                placeholder="Password"
+            />
+            <Button
+                disabled={inProgress}
+                onClick={handleLoginButton}
+            >LOG IN
+            </Button>
+        </Paper>
     </StyledAuth>
 }
