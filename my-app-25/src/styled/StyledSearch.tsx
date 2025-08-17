@@ -6,6 +6,6 @@ export const StyledSearch = styled('div')({
         alignItems: 'center',
         justifyContent: 'center',
         width: '100%',
-        height: '100%',
+        height: 'calc(100% - 80px)',
         transition: 'all 0.5s',
 })

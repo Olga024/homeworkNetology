@@ -1,13 +1,41 @@
-import { IconButton, InputBase, Paper } from "@mui/material";
+import { AppBar, Box, FormControlLabel, FormGroup, IconButton, InputBase, Menu, MenuItem, Paper, Switch, Toolbar, Typography } from "@mui/material";
 import SearchIcon from '@mui/icons-material/Search';
 import { StyledSearch } from "../styled/StyledSearch";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useSearchState } from "../context/SearchStateContext";
 import { StyledResult } from "../styled/StyledResult";
+import { DataGrid, GridColDef } from '@mui/x-data-grid';
+import { TSearchResultItem } from "../api/types";
+import { AccountCircle } from "@mui/icons-material";
+import MenuIcon from '@mui/icons-material/Menu';
+import { useAppState } from "../context/AppStateContext";
+
+const columns: GridColDef<TSearchResultItem>[] = [
+    {
+        field: 'id',
+        headerName: 'ID',
+        width: 90
+    },
+    {
+        field: 'gosNumber',
+        headerName: 'Gos Number',
+        flex: 1,
+    },
+    {
+        field: 'vin',
+        headerName: 'VIN',
+        flex: 1,
+    },
+];
 
 export const Search = () => {
+    const {
+        searchString,
+        searchResults,
+        setSearchString,
+        getSearchResult,
+    } = useSearchState();
 
-    const { searchString, searchResults, setSearchString, getSearchResult } = useSearchState();
 
     const handleSearchInput = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         // @ts-expect-error
@@ -17,6 +45,7 @@ export const Search = () => {
     const handleSearchButton = useCallback(() => {
         getSearchResult();
     }, [searchString, getSearchResult]);
+
 
     return <StyledSearch
         style={searchResults.length > 0
@@ -30,6 +59,7 @@ export const Search = () => {
             }
         }
     >
+       
         <Paper
             component="form"
             sx={{
@@ -58,7 +88,7 @@ export const Search = () => {
                 ? {
                     height: '100%',
                     visibility: 'visible',
-                    padding: '20px',
+                    //padding: '20px',
                     borderWidth: '1px',
                 }
                 : {
@@ -66,7 +96,20 @@ export const Search = () => {
                 }
             }
         >
-            {searchResults.length}
+            <DataGrid
+                rows={searchResults}
+                columns={columns}
+                initialState={{
+                    pagination: {
+                        paginationModel: {
+                            pageSize: 5,
+                        },
+                    },
+                }}
+                pageSizeOptions={[5]}
+                checkboxSelection
+                disableRowSelectionOnClick
+            />
         </StyledResult>
     </StyledSearch>
 }

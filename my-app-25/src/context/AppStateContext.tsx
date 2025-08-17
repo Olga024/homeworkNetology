@@ -1,17 +1,16 @@
-import { createTheme, ThemeProvider } from "@mui/material";
+import { ThemeProvider } from "@mui/material";
 import React, { ProviderProps, useEffect, useState } from "react";
 import { useContext } from "react";
-import { baseTheme } from "../themes/baseTheme";
 import { TUser } from "../api/types";
 import { getUser } from "../api/login";
-
-const getThemeByName = (themeName: string) => {
-    return baseTheme;
-}
+import { darkTheme } from "../themes/darkTheme";
+import { lightTheme } from "../themes/lightTheme";
 
 type TAppStateContext = {
     loggedUser: null | TUser;
     setLoggedUser: (user: null | TUser) => void;
+    theme: string;
+    setTheme: (theme: string) => void;
 };
 
 // @ts-expect-error
@@ -23,13 +22,15 @@ export const AppStateProvider = ({ children }: ProviderProps<any>) => {
 
     useEffect(() => {
         getUser().then(setLoggedUser).catch(console.error);
-    },[]);
+    }, []);
 
     return <Context.Provider value={{
         loggedUser,
         setLoggedUser,
+        theme,
+        setTheme,
     }}>
-        <ThemeProvider theme={createTheme(getThemeByName(theme))}>
+        <ThemeProvider theme={theme === 'light' ? lightTheme : darkTheme}>
             {children}
         </ThemeProvider>
     </Context.Provider>

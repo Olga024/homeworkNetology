@@ -5,6 +5,7 @@ import { useAppState } from "../context/AppStateContext"
 import { doLogin } from "../api/login"
 
 export const Auth = () => {
+    const [inProgress, setInProgress] = useState(false);
     const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
 
@@ -21,11 +22,17 @@ export const Auth = () => {
     }, [setPassword]);
 
     const handleLoginButton = useCallback(() => {
-        if (login.length>3 && password.length>3){
-            doLogin({login,password}).then(setLoggedUser).catch(console.error);
+        if (login.length > 3 && password.length > 3) {
+            setInProgress(true);
+            doLogin({ login, password })
+                .then(setLoggedUser)
+                .catch(console.error)
+                .finally(() => {
+                    setInProgress(false);
+                });
         }
 
-    }, [login, password, setLoggedUser])
+    }, [login, password, setLoggedUser, setInProgress])
 
     return <StyledAuth>
         <Input
@@ -36,6 +43,7 @@ export const Auth = () => {
             onKeyUp={handlePassword}
         />
         <Button
+            disabled={inProgress}
             onClick={handleLoginButton}
         >LOG IN
         </Button>
