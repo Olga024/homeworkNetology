@@ -55,7 +55,7 @@ export const Search = () => {
                 flex:'1',
             }
             : {
-                paddingTop: 'calc(50vh - 50px)',
+                paddingTop: 'calc(50vh - 70px)',
                 paddingBottom: 'calc(50vh)',
             }
         }
