@@ -1,17 +1,10 @@
 function LikeButton() {
-    const like = (event) => {
-        console.log(event)
-        debugger;
-    }
-    const dislike = (event) => {
-        console.log('dislike', event)
-    }
+    const handleLike = (event) => {
+        let text = event.target.innerText;
+        text = text + "---";
+        console.log(text);
 
-const handleLike = (event) => {
-    const text = event.target.innerText
-    console.log(text)
-
-}
+    }
 
     return (
         <>
