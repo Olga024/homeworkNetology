@@ -1,5 +1,5 @@
 import './App.css';
-import LikeButton from './components/LikeButton';
+import {LikeButton} from './components/LikeButton';
 
 export const App = () => {
 
